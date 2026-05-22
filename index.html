@@ -129,6 +129,72 @@
         }
         .pulse-animation { animation: pulseGlow 2s infinite; }
 
+        /* Estilos adicionales para búsqueda de cliente */
+        #ventasClienteInfo {
+            transition: all 0.3s ease-in-out;
+            max-height: 500px;
+            overflow: hidden;
+        }
+
+        #ventasClienteInfo.hidden {
+            max-height: 0;
+            opacity: 0;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                max-height: 500px;
+            }
+        }
+
+        .cliente-info-visible {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .producto-item {
+            transition: all 0.2s ease;
+        }
+
+        .producto-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 243, 255, 0.3);
+        }
+
+        .producto-item:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-enter {
+            animation: slideInRight 0.3s ease-out;
+        }
+
         @media print {
             body * { visibility: hidden; }
             #ticketPrint, #ticketPrint * { visibility: visible; }
@@ -137,20 +203,6 @@
     </style>
 </head>
 <body>
-
-<!-- Ticket de impresión (oculto) -->
-<div id="ticketPrint" style="display:none; background:white; color:black; padding:20px; font-family:monospace;">
-    <div style="text-align:center;">
-        <h2 id="ticketTienda">TiendaAdmin</h2>
-        <p id="ticketFecha"></p>
-        <hr>
-        <div id="ticketItems"></div>
-        <hr>
-        <h3>Total: <span id="ticketTotal"></span></h3>
-        <p id="ticketTipo"></p>
-        <p>¡Gracias por su compra!</p>
-    </div>
-</div>
 
 <!-- Pantalla de Login -->
 <div id="loginScreen" class="min-h-screen flex items-center justify-center p-6">
@@ -261,8 +313,7 @@
                             <button onclick="buscarClienteVenta()" class="neon-button">Buscar</button>
                         </div>
                         <div id="ventasClienteInfo" class="hidden mb-4 p-3 bg-green-500/10 rounded-lg border border-green-500/30">
-                            <p><strong id="ventasClienteNombre">-</strong></p>
-                            <p class="text-sm">Disponible: <span id="ventasDisponible">$0</span></p>
+                            <!-- Se llena dinámicamente -->
                         </div>
                         
                         <h3 class="text-lg font-semibold mb-3 mt-4">🛒 Carrito</h3>
@@ -551,7 +602,16 @@ const DB = {
     
     buscarClientePorCedula(cedula) {
         const db = this.get();
-        return db.clientes.find(c => c.cedula === cedula);
+        console.log('Buscando en DB - Cédula:', cedula);
+        console.log('Clientes en DB:', db.clientes);
+        
+        // Búsqueda flexible (quita espacios, convierte a string)
+        const cliente = db.clientes.find(c => {
+            return String(c.cedula).trim() === String(cedula).trim();
+        });
+        
+        console.log('Resultado búsqueda:', cliente);
+        return cliente || null;
     },
     
     // Ventas
@@ -734,8 +794,7 @@ function doLogout() {
 // ==================== NOTIFICACIONES ====================
 function mostrarNotificacion(mensaje, tipo) {
     const notification = document.createElement('div');
-    notification.className = 'fixed top-4 right-4 glass-card p-4 z-50';
-    notification.style.animation = 'fadeIn 0.3s ease-out';
+    notification.className = 'fixed top-4 right-4 glass-card p-4 z-50 notification-enter';
     notification.innerHTML = mensaje;
     document.body.appendChild(notification);
     setTimeout(() => notification.remove(), 3000);
@@ -744,7 +803,6 @@ function mostrarNotificacion(mensaje, tipo) {
 // ==================== DASHBOARD ====================
 function actualizarDashboard() {
     const stats = DB.getStats();
-    const db = DB.get();
     
     document.getElementById('dashboardStats').innerHTML = `
         <div class="glass-card p-5">
@@ -785,7 +843,7 @@ function actualizarDashboard() {
     document.getElementById('actividadReciente').innerHTML = actividadHTML;
 }
 
-// ==================== VENTAS ====================
+// ==================== VENTAS MEJORADAS ====================
 function cargarProductosVenta() {
     const db = DB.get();
     const container = document.getElementById('productosVenta');
@@ -797,32 +855,65 @@ function cargarProductosVenta() {
              data-precio="${prod.precio}" 
              data-stock="${prod.stock}"
              onclick="agregarAlCarrito(${prod.id})">
-            <div class="text-2xl">📦</div>
-            <div class="font-semibold">${prod.nombre}</div>
-            <div class="text-sm text-[var(--neon-cyan)]">$${prod.precio.toLocaleString()}</div>
-            <div class="text-xs ${prod.stock <= prod.stockMin ? 'text-orange-400' : 'text-green-400'}">
-                Stock: ${prod.stock}
+            <div class="text-2xl">${getEmoji(prod.nombre)}</div>
+            <div class="font-semibold text-sm">${prod.nombre}</div>
+            <div class="text-sm text-[var(--neon-cyan)] font-bold">$${prod.precio.toLocaleString()}</div>
+            <div class="text-xs ${prod.stock <= prod.stockMin ? 'text-orange-400 font-bold' : 'text-green-400'}">
+                ${prod.stock <= prod.stockMin ? '⚠️ ' : ''}Stock: ${prod.stock}
             </div>
+            ${prod.stock <= 0 ? '<div class="text-xs text-red-400 mt-1">AGOTADO</div>' : ''}
         </div>
     `).join('');
+}
+
+function getEmoji(nombre) {
+    const emojis = {
+        'leche': '🥛',
+        'arroz': '🍚',
+        'pan': '🍞',
+        'coca': '🥤',
+        'huevos': '🥚',
+        'aceite': '🫒',
+        'azúcar': '🍬',
+        'café': '☕',
+        'sal': '🧂',
+        'harina': '🌾'
+    };
+    
+    const nombreLower = nombre.toLowerCase();
+    for(let [key, emoji] of Object.entries(emojis)) {
+        if(nombreLower.includes(key)) return emoji;
+    }
+    return '📦';
 }
 
 function agregarAlCarrito(id) {
     const db = DB.get();
     const producto = db.productos.find(p => p.id === id);
     
-    if(!producto || producto.stock <= 0) {
-        mostrarNotificacion('⚠️ Producto sin stock', 'error');
+    if(!producto) {
+        mostrarNotificacion('❌ Producto no encontrado', 'error');
+        return;
+    }
+    
+    if(producto.stock <= 0) {
+        mostrarNotificacion(`⚠️ ${producto.nombre} está AGOTADO`, 'error');
+        const elemento = document.querySelector(`[data-id="${id}"]`);
+        if(elemento) {
+            elemento.style.animation = 'shake 0.5s';
+            setTimeout(() => elemento.style.animation = '', 500);
+        }
         return;
     }
     
     const existente = ventasCarrito.find(p => p.id === id);
     if(existente) {
         if(existente.cantidad + 1 > producto.stock) {
-            mostrarNotificacion('⚠️ Stock insuficiente', 'error');
+            mostrarNotificacion(`⚠️ Solo hay ${producto.stock} unidades de ${producto.nombre}`, 'error');
             return;
         }
         existente.cantidad++;
+        mostrarNotificacion(`➕ ${producto.nombre} x${existente.cantidad}`, 'info');
     } else {
         ventasCarrito.push({
             id: producto.id,
@@ -830,9 +921,15 @@ function agregarAlCarrito(id) {
             precio: producto.precio,
             cantidad: 1
         });
+        mostrarNotificacion(`🛒 ${producto.nombre} agregado al carrito`, 'success');
     }
     
     actualizarCarritoVentas();
+    const elemento = document.querySelector(`[data-id="${id}"]`);
+    if(elemento) {
+        elemento.style.transform = 'scale(0.9)';
+        setTimeout(() => elemento.style.transform = '', 150);
+    }
 }
 
 function actualizarCarritoVentas() {
@@ -840,7 +937,7 @@ function actualizarCarritoVentas() {
     const totalSpan = document.getElementById('ventasCarritoTotal');
     
     if(ventasCarrito.length === 0) {
-        container.innerHTML = '<div class="text-center text-gray-400 py-8">No hay productos</div>';
+        container.innerHTML = '<div class="text-center text-gray-400 py-8">🛒 No hay productos en el carrito</div>';
         totalSpan.innerText = '$0';
         return;
     }
@@ -850,18 +947,36 @@ function actualizarCarritoVentas() {
     ventasCarrito.forEach((item, idx) => {
         const subtotal = item.precio * item.cantidad;
         total += subtotal;
-        html += `<div class="flex justify-between items-center p-2 bg-white/5 rounded-lg">
-                    <div class="flex items-center gap-2">
-                        <strong>${item.nombre}</strong>
-                        <button onclick="cambiarCantidad(${idx}, -1)" class="text-gray-400 hover:text-white">➖</button>
-                        <span>x${item.cantidad}</span>
-                        <button onclick="cambiarCantidad(${idx}, 1)" class="text-gray-400 hover:text-white">➕</button>
+        html += `
+            <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                <div class="flex items-center gap-3 flex-1">
+                    <span class="text-lg">${getEmoji(item.nombre)}</span>
+                    <div class="flex-1">
+                        <strong class="text-sm">${item.nombre}</strong>
+                        <div class="text-xs text-gray-400">$${item.precio.toLocaleString()} c/u</div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <span>$${subtotal.toLocaleString()}</span>
-                        <button onclick="eliminarDelCarrito(${idx})" class="text-red-400 hover:text-red-600">✕</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 bg-white/10 rounded-lg">
+                        <button onclick="cambiarCantidad(${idx}, -1)" 
+                                class="px-2 py-1 text-gray-400 hover:text-white hover:bg-white/10 rounded-l-lg transition-colors">
+                            ➖
+                        </button>
+                        <span class="px-2 font-bold text-sm">${item.cantidad}</span>
+                        <button onclick="cambiarCantidad(${idx}, 1)" 
+                                class="px-2 py-1 text-gray-400 hover:text-white hover:bg-white/10 rounded-r-lg transition-colors">
+                            ➕
+                        </button>
                     </div>
-                </div>`;
+                    <span class="font-bold text-[var(--neon-cyan)] min-w-[80px] text-right">
+                        $${subtotal.toLocaleString()}
+                    </span>
+                    <button onclick="eliminarDelCarrito(${idx})" 
+                            class="text-red-400 hover:text-red-600 hover:bg-red-500/10 p-1 rounded transition-colors">
+                        ✕
+                    </button>
+                </div>
+            </div>`;
     });
     container.innerHTML = html;
     totalSpan.innerText = `$${total.toLocaleString()}`;
@@ -872,13 +987,20 @@ function cambiarCantidad(idx, delta) {
     const db = DB.get();
     const producto = db.productos.find(p => p.id === item.id);
     
+    if(!producto) {
+        mostrarNotificacion('❌ Producto no encontrado en inventario', 'error');
+        return;
+    }
+    
     const nuevaCantidad = item.cantidad + delta;
     if(nuevaCantidad < 1) {
-        eliminarDelCarrito(idx);
+        if(confirm(`¿Eliminar ${item.nombre} del carrito?`)) {
+            eliminarDelCarrito(idx);
+        }
         return;
     }
     if(nuevaCantidad > producto.stock) {
-        mostrarNotificacion('⚠️ Stock insuficiente', 'error');
+        mostrarNotificacion(`⚠️ Stock insuficiente. Solo hay ${producto.stock} unidades`, 'error');
         return;
     }
     
@@ -887,45 +1009,187 @@ function cambiarCantidad(idx, delta) {
 }
 
 function eliminarDelCarrito(idx) {
+    const item = ventasCarrito[idx];
     ventasCarrito.splice(idx, 1);
+    mostrarNotificacion(`🗑️ ${item.nombre} eliminado del carrito`, 'info');
     actualizarCarritoVentas();
 }
 
+// ==================== BÚSQUEDA DE CLIENTE MEJORADA ====================
 function buscarClienteVenta() {
-    const cedula = document.getElementById('ventasCedula').value;
+    const cedulaInput = document.getElementById('ventasCedula');
+    const cedula = cedulaInput.value.trim();
+    const infoDiv = document.getElementById('ventasClienteInfo');
+    
+    if (!cedula) {
+        mostrarNotificacion('⚠️ Por favor ingrese un número de cédula', 'error');
+        cedulaInput.focus();
+        infoDiv.classList.add('hidden');
+        return;
+    }
+    
     const cliente = DB.buscarClientePorCedula(cedula);
     
-    if(cliente) {
+    if (cliente) {
         ventasClienteActual = cliente;
         const disponible = cliente.limite - cliente.saldo;
-        document.getElementById('ventasClienteInfo').classList.remove('hidden');
+        const porcentajeUsado = cliente.limite > 0 ? ((cliente.saldo / cliente.limite) * 100).toFixed(1) : 0;
         
-        if(cliente.diasMora > 0) {
-            document.getElementById('ventasClienteNombre').innerHTML = 
-                `${cliente.nombre} <span class="text-red-400">(⚠️ Mora ${cliente.diasMora} días)</span>`;
-            document.getElementById('ventasDisponible').innerHTML = 
-                `$${disponible.toLocaleString()} (Crédito bloqueado por mora)`;
+        let estadoCliente = '';
+        let colorBorde = '';
+        let bgColor = '';
+        let iconoEstado = '';
+        
+        if (cliente.diasMora > 30) {
+            estadoCliente = 'CLIENTE BLOQUEADO - Mora mayor a 30 días';
+            colorBorde = 'border-red-500/50';
+            bgColor = 'bg-red-500/10';
+            iconoEstado = '🔴';
             ventasClienteActual.mora = true;
+        } else if (cliente.diasMora > 0) {
+            estadoCliente = `CLIENTE CON MORA - ${cliente.diasMora} días de atraso`;
+            colorBorde = 'border-yellow-500/50';
+            bgColor = 'bg-yellow-500/10';
+            iconoEstado = '🟡';
+            ventasClienteActual.mora = false;
+        } else if (cliente.saldo >= cliente.limite) {
+            estadoCliente = 'LÍMITE DE CRÉDITO ALCANZADO';
+            colorBorde = 'border-orange-500/50';
+            bgColor = 'bg-orange-500/10';
+            iconoEstado = '🟠';
+            ventasClienteActual.mora = false;
+        } else if (cliente.saldo > 0) {
+            estadoCliente = 'CLIENTE ACTIVO CON SALDO PENDIENTE';
+            colorBorde = 'border-blue-500/30';
+            bgColor = 'bg-blue-500/10';
+            iconoEstado = '🔵';
+            ventasClienteActual.mora = false;
         } else {
-            document.getElementById('ventasClienteNombre').innerText = cliente.nombre;
-            document.getElementById('ventasDisponible').innerText = `$${disponible.toLocaleString()}`;
+            estadoCliente = 'CLIENTE ACTIVO - Sin deudas';
+            colorBorde = 'border-green-500/30';
+            bgColor = 'bg-green-500/10';
+            iconoEstado = '🟢';
             ventasClienteActual.mora = false;
         }
-        mostrarNotificacion('✅ Cliente encontrado', 'success');
+        
+        const clienteHTML = `
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">👤</span>
+                        <div>
+                            <h4 class="text-lg font-bold">${cliente.nombre}</h4>
+                            <p class="text-xs text-gray-400">Cédula: ${cliente.cedula}</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl">${iconoEstado}</span>
+                </div>
+                
+                <div class="p-2 rounded-lg text-center text-sm font-bold ${bgColor}">
+                    ${estadoCliente}
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="bg-white/5 rounded-lg p-3">
+                        <p class="text-gray-400 text-xs">CUPO TOTAL</p>
+                        <p class="font-bold text-lg">$${cliente.limite.toLocaleString()}</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3">
+                        <p class="text-gray-400 text-xs">SALDO ACTUAL</p>
+                        <p class="font-bold text-lg ${cliente.saldo > 0 ? 'text-yellow-400' : 'text-green-400'}">
+                            $${cliente.saldo.toLocaleString()}
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-[var(--neon-cyan)]/10 rounded-lg p-3">
+                    <p class="text-gray-400 text-xs">DISPONIBLE PARA CRÉDITO</p>
+                    <p class="font-bold text-xl text-[var(--neon-cyan)]">
+                        $${disponible.toLocaleString()}
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span>Crédito utilizado</span>
+                        <span>${porcentajeUsado}%</span>
+                    </div>
+                    <div class="w-full bg-white/10 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-purple)] h-3 rounded-full transition-all duration-500" 
+                             style="width: ${Math.min(porcentajeUsado, 100)}%"></div>
+                    </div>
+                </div>
+                
+                ${cliente.telefono ? `
+                <div class="text-xs text-gray-400 flex items-center gap-1">
+                    <span>📞</span> ${cliente.telefono}
+                </div>
+                ` : ''}
+                
+                ${cliente.diasMora > 30 ? `
+                <div class="bg-red-500/20 border border-red-500/50 rounded-lg p-2 text-sm text-center">
+                    ⚠️ Este cliente NO puede recibir crédito hasta que regularice su mora
+                </div>
+                ` : ''}
+            </div>
+        `;
+        
+        infoDiv.innerHTML = clienteHTML;
+        infoDiv.className = `mb-4 p-4 ${bgColor} rounded-lg border-2 ${colorBorde} transition-all duration-300 cliente-info-visible`;
+        infoDiv.classList.remove('hidden');
+        
+        mostrarNotificacion(`✅ Cliente encontrado: ${cliente.nombre}`, 'success');
+        
     } else {
-        mostrarNotificacion('❌ Cliente no encontrado', 'error');
+        infoDiv.classList.add('hidden');
         ventasClienteActual = null;
-        document.getElementById('ventasClienteInfo').classList.add('hidden');
+        
+        const mensajeHTML = `
+            <div class="mb-4 p-4 bg-red-500/10 rounded-lg border border-red-500/30">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-xl">❌</span>
+                    <strong>Cliente no encontrado</strong>
+                </div>
+                <p class="text-sm text-gray-400 mb-3">
+                    No se encontró ningún cliente con la cédula <strong>${cedula}</strong>
+                </p>
+                <button onclick="abrirModalNuevoClienteConCedula('${cedula}')" 
+                        class="neon-button w-full text-sm">
+                    ➕ Registrar nuevo cliente con esta cédula
+                </button>
+            </div>
+        `;
+        
+        infoDiv.innerHTML = mensajeHTML;
+        infoDiv.className = 'mb-4 transition-all duration-300';
+        infoDiv.classList.remove('hidden');
+        
+        mostrarNotificacion('❌ Cliente no encontrado. ¿Desea registrarlo?', 'error');
     }
+}
+
+function abrirModalNuevoClienteConCedula(cedula) {
+    document.getElementById('clienteCedula').value = cedula;
+    document.getElementById('clienteNombre').focus();
+    document.getElementById('clienteModal').classList.add('active');
 }
 
 function registrarVentaContado() {
     if(ventasCarrito.length === 0) {
-        mostrarNotificacion('⚠️ Carrito vacío', 'error');
+        mostrarNotificacion('⚠️ El carrito está vacío', 'error');
         return;
     }
     
     const total = ventasCarrito.reduce((s, i) => s + (i.precio * i.cantidad), 0);
+    
+    const resumen = ventasCarrito.map(item => 
+        `${item.nombre} x${item.cantidad} = $${(item.precio * item.cantidad).toLocaleString()}`
+    ).join('\n');
+    
+    if(!confirm(`¿Confirmar venta de CONTADO?\n\n${resumen}\n\nTOTAL: $${total.toLocaleString()}`)) {
+        return;
+    }
+    
     const venta = {
         tipo: 'contado',
         productos: [...ventasCarrito],
@@ -935,12 +1199,17 @@ function registrarVentaContado() {
     };
     
     DB.addVenta(venta);
-    imprimirTicket(venta);
     
-    mostrarNotificacion(`✅ Venta de contado por $${total.toLocaleString()}`, 'success');
+    if(confirm('¿Desea imprimir el ticket de venta?')) {
+        imprimirTicket(venta);
+    }
+    
+    mostrarNotificacion(`✅ Venta contado exitosa - $${total.toLocaleString()}`, 'success');
+    
     ventasCarrito = [];
     ventasClienteActual = null;
     document.getElementById('ventasClienteInfo').classList.add('hidden');
+    document.getElementById('ventasCedula').value = '';
     actualizarCarritoVentas();
     cargarProductosVenta();
     actualizarDashboard();
@@ -948,15 +1217,16 @@ function registrarVentaContado() {
 
 function registrarVentaCredito() {
     if(ventasCarrito.length === 0) {
-        mostrarNotificacion('⚠️ Carrito vacío', 'error');
+        mostrarNotificacion('⚠️ El carrito está vacío', 'error');
         return;
     }
     if(!ventasClienteActual) {
-        mostrarNotificacion('⚠️ Busque un cliente primero', 'error');
+        mostrarNotificacion('⚠️ Debe buscar un cliente para venta a crédito', 'error');
+        document.getElementById('ventasCedula').focus();
         return;
     }
     if(ventasClienteActual.mora) {
-        mostrarNotificacion('❌ Cliente en mora, no puede recibir crédito', 'error');
+        mostrarNotificacion('❌ Cliente BLOQUEADO por mora. No puede recibir crédito', 'error');
         return;
     }
     
@@ -964,7 +1234,27 @@ function registrarVentaCredito() {
     const disponible = ventasClienteActual.limite - ventasClienteActual.saldo;
     
     if(total > disponible) {
-        mostrarNotificacion(`❌ Excede cupo. Disponible: $${disponible.toLocaleString()}`, 'error');
+        mostrarNotificacion(
+            `❌ La compra excede el cupo disponible\n` +
+            `Total compra: $${total.toLocaleString()}\n` +
+            `Cupo disponible: $${disponible.toLocaleString()}`,
+            'error'
+        );
+        return;
+    }
+    
+    const resumen = ventasCarrito.map(item => 
+        `${item.nombre} x${item.cantidad} = $${(item.precio * item.cantidad).toLocaleString()}`
+    ).join('\n');
+    
+    if(!confirm(
+        `¿Confirmar venta a CRÉDITO?\n\n` +
+        `Cliente: ${ventasClienteActual.nombre}\n` +
+        `Cupo disponible: $${disponible.toLocaleString()}\n\n` +
+        `${resumen}\n\n` +
+        `TOTAL: $${total.toLocaleString()}\n\n` +
+        `Nuevo saldo: $${(ventasClienteActual.saldo + total).toLocaleString()}`
+    )) {
         return;
     }
     
@@ -977,36 +1267,97 @@ function registrarVentaCredito() {
     };
     
     DB.addVenta(venta);
-    imprimirTicket(venta);
     
-    mostrarNotificacion(`✅ Venta a crédito para ${ventasClienteActual.nombre} por $${total.toLocaleString()}`, 'success');
+    if(confirm('¿Desea imprimir el comprobante de crédito?')) {
+        imprimirTicket(venta);
+    }
+    
+    mostrarNotificacion(
+        `✅ Venta a crédito exitosa - Cliente: ${ventasClienteActual.nombre} - Total: $${total.toLocaleString()}`,
+        'success'
+    );
+    
     ventasCarrito = [];
     ventasClienteActual = null;
     document.getElementById('ventasClienteInfo').classList.add('hidden');
+    document.getElementById('ventasCedula').value = '';
     actualizarCarritoVentas();
     cargarProductosVenta();
     actualizarDashboard();
+    actualizarCartera();
 }
 
 function imprimirTicket(venta) {
     const db = DB.get();
-    const ticketTienda = document.getElementById('ticketTienda');
-    const ticketFecha = document.getElementById('ticketFecha');
-    const ticketItems = document.getElementById('ticketItems');
-    const ticketTotal = document.getElementById('ticketTotal');
-    const ticketTipo = document.getElementById('ticketTipo');
+    const fecha = new Date().toLocaleString('es-CO', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
     
-    ticketTienda.innerText = db.configuracion.tiendaNombre || 'TiendaAdmin';
-    ticketFecha.innerText = new Date().toLocaleString();
-    ticketTotal.innerText = `$${venta.total.toLocaleString()}`;
-    ticketTipo.innerText = venta.tipo === 'credito' ? 
-        `Crédito - Cliente: ${venta.clienteNombre}` : 'Contado';
+    const ticketHTML = `
+        <div style="font-family: 'Courier New', monospace; max-width: 300px; margin: 0 auto; padding: 10px;">
+            <div style="text-align: center; border-bottom: 1px dashed #000; padding-bottom: 10px;">
+                <h2 style="margin: 0; font-size: 18px;">${db.configuracion.tiendaNombre || 'TiendaAdmin'}</h2>
+                <p style="margin: 5px 0; font-size: 12px;">NIT: ${db.configuracion.tiendaNIT || 'N/A'}</p>
+                <p style="margin: 5px 0; font-size: 12px;">Tel: ${db.configuracion.tiendaTelefono || 'N/A'}</p>
+                <p style="margin: 5px 0; font-size: 11px;">${fecha}</p>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p style="margin: 5px 0; font-size: 12px; font-weight: bold;">
+                    ${venta.tipo === 'credito' ? 'VENTA A CRÉDITO' : 'VENTA DE CONTADO'}
+                </p>
+                ${venta.clienteNombre ? `<p style="margin: 5px 0; font-size: 12px;">Cliente: ${venta.clienteNombre}</p>` : ''}
+            </div>
+            
+            <div style="border-bottom: 1px solid #ccc; margin: 10px 0;">
+                ${venta.productos.map(p => `
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin: 5px 0;">
+                        <span>${p.nombre} x${p.cantidad}</span>
+                        <span>$${(p.precio * p.cantidad).toLocaleString()}</span>
+                    </div>
+                `).join('')}
+            </div>
+            
+            <div style="text-align: right; font-size: 14px; font-weight: bold; margin: 10px 0;">
+                TOTAL: $${venta.total.toLocaleString()}
+            </div>
+            
+            <div style="text-align: center; border-top: 1px dashed #000; padding-top: 10px; font-size: 11px;">
+                <p style="margin: 5px 0;">¡Gracias por su compra!</p>
+                <p style="margin: 5px 0;">TiendaAdmin Nexus v2.0</p>
+                ${venta.tipo === 'credito' ? '<p style="margin: 5px 0; color: #666;">*** COMPROBANTE DE CRÉDITO ***</p>' : ''}
+            </div>
+        </div>
+    `;
     
-    ticketItems.innerHTML = venta.productos.map(p => 
-        `${p.nombre} x${p.cantidad} - $${(p.precio * p.cantidad).toLocaleString()}`
-    ).join('<br>');
-    
-    window.print();
+    const ventanaImpresion = window.open('', '_blank', 'width=350,height=600');
+    ventanaImpresion.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Ticket de Venta</title>
+            <style>
+                @media print {
+                    body { margin: 0; padding: 10px; }
+                }
+            </style>
+        </head>
+        <body>
+            ${ticketHTML}
+            <script>
+                window.onload = function() {
+                    window.print();
+                    setTimeout(function() { window.close(); }, 500);
+                }
+            </script>
+        </body>
+        </html>
+    `);
+    ventanaImpresion.document.close();
 }
 
 // ==================== CIERRE DE CAJA ====================
@@ -1098,7 +1449,6 @@ function actualizarCartera() {
     const tbody = document.getElementById('carteraTableBody');
     
     tbody.innerHTML = db.clientes.map(c => {
-        const disponible = c.limite - c.saldo;
         let estadoHTML = '';
         if(c.saldo <= 0) {
             estadoHTML = '<span class="badge-success">✓ Sin deuda</span>';
@@ -1264,7 +1614,6 @@ function eliminarProducto(id) {
 function actualizarPromociones() {
     const db = DB.get();
     
-    // Actualizar lista
     document.getElementById('promocionesLista').innerHTML = db.promociones.map(p => {
         const producto = db.productos.find(prod => prod.id === p.productoId);
         return `<div class="flex justify-between items-center p-3 bg-white/5 rounded-lg">
@@ -1277,7 +1626,6 @@ function actualizarPromociones() {
         </div>`;
     }).join('') || '<div class="text-gray-400 text-center py-4">No hay promociones activas</div>';
     
-    // Actualizar selector de productos
     const select = document.getElementById('promoProducto');
     select.innerHTML = db.productos.map(p => 
         `<option value="${p.id}">${p.nombre}</option>`
@@ -1403,10 +1751,24 @@ function importarDatos() {
     input.click();
 }
 
+// ==================== EVENT LISTENERS ====================
+document.getElementById('ventasCedula')?.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        buscarClienteVenta();
+    }
+});
+
+document.getElementById('ventasCedula')?.addEventListener('input', (e) => {
+    if (e.target.value.trim() === '') {
+        document.getElementById('ventasClienteInfo').classList.add('hidden');
+        ventasClienteActual = null;
+    }
+});
+
 // ==================== INICIALIZACIÓN ====================
 actualizarCarritoVentas();
 
-// Cargar configuración guardada al iniciar
 const db = DB.get();
 if(db.configuracion) {
     root.style.setProperty('--neon-cyan', db.configuracion.neonColor || '#00f3ff');
