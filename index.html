@@ -155,6 +155,7 @@
 </head>
 <body>
 
+<!-- Pantalla de Login -->
 <div id="loginScreen" class="min-h-screen flex items-center justify-center p-6">
     <div class="glass-card p-8 max-w-md w-full">
         <div class="text-center mb-8">
@@ -189,9 +190,11 @@
     </div>
 </div>
 
+<!-- Sistema Principal -->
 <div id="mainApp" style="display: none;">
     <div class="flex h-screen">
         
+        <!-- Sidebar -->
         <div class="w-72 glass-card m-4 p-4 flex flex-col" style="backdrop-filter: blur(20px);">
             <div class="mb-8 text-center">
                 <div class="text-3xl mb-2">⚡</div>
@@ -212,20 +215,16 @@
             </div>
             
             <div class="pt-4 border-t border-white/10 mt-4">
-                <button onclick="alert('Exportando datos...')" class="sidebar-item text-green-400 w-full">
-                    <span>📥</span> Exportar Datos
-                </button>
-                <button onclick="alert('Importando datos...')" class="sidebar-item text-blue-400 w-full">
-                    <span>📤</span> Importar Datos
-                </button>
                 <div class="sidebar-item text-red-400" onclick="doLogout()">
                     <span>🚪</span> Cerrar Sesión
                 </div>
             </div>
         </div>
         
+        <!-- Contenido Principal -->
         <div class="flex-1 overflow-y-auto p-6">
             
+            <!-- DASHBOARD -->
             <div id="view-dashboard" class="view active-view">
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold">🎛️ Quantum Dashboard</h2>
@@ -233,89 +232,108 @@
                 </div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8" id="dashboardStats">
-                    </div>
+                    <!-- Dinámico -->
+                </div>
                 
                 <div class="glass-card p-6">
                     <h3 class="text-lg font-semibold mb-4">🕐 Actividad Reciente</h3>
                     <div id="actividadReciente" class="space-y-3">
-                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 text-sm">🚀 Sistema iniciado correctamente.</div>
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 text-sm">🚀 Sistema cuántico en línea.</div>
                     </div>
                 </div>
             </div>
             
+            <!-- VENTAS -->
             <div id="view-ventas" class="view">
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold">💰 Punto de Venta</h2>
-                    <p class="text-gray-400 text-sm">Registrar ventas de contado o crédito</p>
                 </div>
-                
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="glass-card p-6">
-                        <h3 class="text-lg font-semibold mb-4">🛒 Carrito</h3>
+                        <h3 class="text-lg font-semibold mb-4">🔍 Buscar Cliente (Crédito)</h3>
+                        <div class="flex gap-2 mb-4">
+                            <input type="text" id="ventasCedula" placeholder="Cédula del cliente" class="neon-input flex-1">
+                            <button onclick="buscarClienteVenta()" class="neon-button">Buscar</button>
+                        </div>
+                        <div id="ventasClienteInfo" class="hidden mb-4 p-3 bg-green-500/10 rounded-lg border border-green-500/30"></div>
+                        
+                        <h3 class="text-lg font-semibold mb-3 mt-4">🛒 Carrito</h3>
                         <div id="ventasCarritoItems" class="min-h-[150px] space-y-2">
-                            <div class="text-center text-gray-400 py-8">Selecciona productos a la derecha</div>
+                            <div class="text-center text-gray-400 py-8">Carrito vacío. Haz clic en los productos.</div>
                         </div>
                         <div class="border-t border-white/10 pt-3 flex justify-between font-bold">
                             <span>Total:</span>
                             <span id="ventasCarritoTotal" class="text-[var(--neon-cyan)]">$0</span>
                         </div>
                         <div class="flex gap-3 mt-4">
-                            <button onclick="alert('Venta guardada con éxito')" class="neon-button w-full">💵 Completar Operación</button>
+                            <button onclick="registrarVenta('contado')" class="flex-1 bg-green-600 py-2 rounded-xl hover:bg-green-700">💵 Contado</button>
+                            <button onclick="registrarVenta('credito')" class="flex-1 bg-purple-600 py-2 rounded-xl hover:bg-purple-700">📋 Crédito</button>
                         </div>
                     </div>
                     
                     <div class="glass-card p-6">
-                        <h3 class="text-lg font-semibold mb-4">📦 Productos Disponibles</h3>
-                        <div id="productosVenta" class="grid grid-cols-2 gap-3">
-                            </div>
+                        <h3 class="text-lg font-semibold mb-4">📦 Vitrina de Productos</h3>
+                        <div id="productosVenta" class="grid grid-cols-2 gap-3"></div>
                     </div>
                 </div>
             </div>
 
+            <!-- CIERRE DE CAJA -->
             <div id="view-cierre" class="view">
-                <div class="glass-card p-6 max-w-xl">
-                    <h3 class="text-lg font-semibold mb-3">🔒 Balance del día</h3>
-                    <p class="text-sm text-gray-400 mb-4">Gestione el arqueo físico de la caja de hoy.</p>
-                    <input type="number" placeholder="Efectivo contado real" class="neon-input mb-4">
-                    <button onclick="alert('Caja cuadrada con éxito')" class="neon-button w-full">✅ Cuadrar y Cerrar Caja</button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">📊 Resumen de Caja</h3>
+                        <div id="resumenDia" class="space-y-3 font-mono">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">🔒 Operación de Cuadre</h3>
+                        <div id="efectivoCaja" class="mb-4 text-sm text-gray-300"></div>
+                        <input type="number" id="efectivoReal" placeholder="Efectivo físico real en caja" class="neon-input w-full mb-3">
+                        <button onclick="cuadrarCaja()" class="neon-button w-full">✅ Ejecutar Arqueo</button>
+                    </div>
                 </div>
             </div>
 
+            <!-- CARTERA -->
             <div id="view-cartera" class="view">
                 <div class="glass-card p-6 overflow-x-auto">
                     <table class="futuristic-table">
-                        <thead><tr><th>Cliente</th><th>Cédula</th><th>Saldo Pendiente</th><th>Estado</th></tr></thead>
+                        <thead><tr><th>Cliente</th><th>Cédula</th><th>Saldo</th><th>Mora</th><th>Acción</th></tr></thead>
                         <tbody id="carteraTableBody"></tbody>
                     </table>
                 </div>
             </div>
 
+            <!-- STOCK -->
             <div id="view-stock" class="view">
                 <div class="glass-card p-6 overflow-x-auto">
                     <table class="futuristic-table">
-                        <thead><tr><th>SKU</th><th>Producto</th><th>Stock</th><th>Precio</th></tr></thead>
+                        <thead><tr><th>SKU</th><th>Producto</th><th>Stock Actual</th><th>Precio</th></tr></thead>
                         <tbody id="stockTableBody"></tbody>
                     </table>
                 </div>
             </div>
 
+            <!-- PROMOCIONES -->
             <div id="view-promociones" class="view">
                 <div class="glass-card p-6 max-w-md">
-                    <h3 class="text-lg font-semibold mb-3">🎯 Configuración Express</h3>
-                    <input type="text" placeholder="Código de descuento o promo" class="neon-input mb-3">
-                    <button onclick="alert('Módulo de promociones activo')" class="neon-button w-full">Generar Oferta</button>
+                    <h3 class="text-lg font-semibold mb-3">🎯 Smart Promos</h3>
+                    <p class="text-sm text-gray-400 mb-4">Módulo de automatización de ofertas por volumen comercial.</p>
+                    <button onclick="alert('Módulo cuántico activado')" class="neon-button w-full">Sincronizar Ofertas</button>
                 </div>
             </div>
 
+            <!-- CONFIGURACIÓN -->
             <div id="view-configuracion" class="view">
                 <div class="glass-card p-6 max-w-md">
-                    <h3 class="text-lg font-semibold mb-3">⚙️ Configuración Global</h3>
-                    <label class="block text-xs text-gray-400 mb-1">Nombre Comercial</label>
-                    <input type="text" value="Tienda El Éxito" class="neon-input mb-3">
-                    <button onclick="alert('Configuración guardada')" class="neon-button w-full">Guardar Cambios</button>
+                    <h3 class="text-lg font-semibold mb-3">⚙️ Propiedades</h3>
+                    <input type="text" value="Tienda El Éxito" class="neon-input mb-3" readonly>
+                    <input type="text" value="NIT: 900.123.456-7" class="neon-input mb-3" readonly>
+                    <button onclick="alert('Configuración protegida')" class="neon-button w-full">Guardar</button>
                 </div>
             </div>
-            
         </div>
     </div>
 </div>
@@ -327,9 +345,9 @@ const DB = {
         if(!localStorage.getItem('tiendaAdminDB')) {
             const dataInicial = {
                 productos: [
-                    {id:1, sku:'LCH-001', nombre:'Leche Alpina', precio:4200, stock:8, stockMin:10},
+                    {id:1, sku:'LCH-001', nombre:'Leche Alpina', precio:4200, stock:15, stockMin:10},
                     {id:2, sku:'ARZ-002', nombre:'Arroz Roa', precio:3500, stock:45, stockMin:20},
-                    {id:3, sku:'PAN-003', nombre:'Pan Bimbo', precio:4800, stock:3, stockMin:5},
+                    {id:3, sku:'PAN-003', nombre:'Pan Bimbo', precio:4800, stock:12, stockMin:5},
                     {id:4, sku:'COL-004', nombre:'Coca Cola', precio:3200, stock:25, stockMin:15},
                 ],
                 clientes: [
@@ -337,12 +355,12 @@ const DB = {
                     {id:2, nombre:'Ana María Díaz', cedula:'98765432', telefono:'3154445566', limite:1200000, saldo:180000, diasMora:12},
                     {id:3, nombre:'Pedro Gómez', cedula:'45678901', telefono:'3207778899', limite:800000, saldo:0, diasMora:0},
                 ],
-                ventas: [],
-                configuracion: {
-                    tiendaNombre: 'Tienda El Éxito',
-                    tiendaNIT: '900.123.456-7',
-                    neonColor: '#00f3ff'
-                }
+                ventas: [
+                    {id: 101, total: 15000, tipo: 'contado', fecha: new Date().toISOString()},
+                    {id: 102, total: 32000, tipo: 'credito', fecha: new Date().toISOString()}
+                ],
+                abonos: [{monto: 5000, fecha: new Date().toISOString()}],
+                configuracion: { baseCaja: 200000 }
             };
             this.save(dataInicial);
         }
@@ -353,7 +371,10 @@ const DB = {
 
 DB.init();
 
-// ==================== CONTROL DE LOGIN ====================
+let carrito = [];
+let clienteSeleccionado = null;
+
+// ==================== CONTROL DE ACCESO ====================
 function doLogin() {
     const email = document.getElementById('loginEmail').value;
     const password = document.getElementById('loginPassword').value;
@@ -361,9 +382,9 @@ function doLogin() {
     if(email === 'admin@tienda.com' && password === 'admin123') {
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'block';
-        initAppData();
+        renderizarTodo();
     } else {
-        alert('Credenciales incorrectas. Pruebe el usuario demo.');
+        alert('Credenciales inválidas.');
     }
 }
 
@@ -372,7 +393,7 @@ function doLogout() {
     document.getElementById('loginScreen').style.display = 'flex';
 }
 
-// ==================== NAVEGACIÓN Y VISTAS ====================
+// ==================== MENÚ / NAVEGACIÓN ====================
 document.querySelectorAll('.sidebar-item[data-view]').forEach(item => {
     item.addEventListener('click', () => {
         const viewName = item.dataset.view;
@@ -383,41 +404,146 @@ document.querySelectorAll('.sidebar-item[data-view]').forEach(item => {
         
         document.querySelectorAll('.view').forEach(view => view.classList.remove('active-view'));
         document.getElementById(`view-${viewName}`).classList.add('active-view');
+        renderizarTodo();
     });
 });
 
-// ==================== RENDERIZADO DINÁMICO DE DATOS ====================
-function initAppData() {
-    const data = DB.get();
+// ==================== LÓGICA DE NEGOCIO ====================
+function buscarClienteVenta() {
+    const cedula = document.getElementById('ventasCedula').value;
+    const db = DB.get();
+    const cliente = db.clientes.find(c => c.cedula === cedula);
+    const infoBox = document.getElementById('ventasClienteInfo');
     
-    // 1. Render Stats
-    const statsContainer = document.getElementById('dashboardStats');
-    statsContainer.innerHTML = `
-        <div class="glass-card p-4"><p class="text-xs text-gray-400">Productos en Stock</p><p class="text-xl font-bold text-[var(--neon-cyan)]">${data.productos.length}</p></div>
-        <div class="glass-card p-4"><p class="text-xs text-gray-400">Clientes Registrados</p><p class="text-xl font-bold text-[var(--neon-magenta)]">${data.clientes.length}</p></div>
-        <div class="glass-card p-4"><p class="text-xs text-gray-400">Cartera Total</p><p class="text-xl font-bold text-yellow-400">$530.000</p></div>
-        <div class="glass-card p-4"><p class="text-xs text-gray-400">Estado de Red</p><p class="text-xl font-bold text-green-400">Online</p></div>
+    if(cliente) {
+        clienteSeleccionado = cliente;
+        infoBox.innerHTML = `<div><strong>Cliente:</strong> ${cliente.nombre} | <strong>Cupo Disp:</strong> $${cliente.limite - cliente.saldo}</div>`;
+        infoBox.classList.remove('hidden');
+    } else {
+        clienteSeleccionado = null;
+        alert('Cliente no encontrado.');
+        infoBox.classList.add('hidden');
+    }
+}
+
+function agregarAlCarrito(id) {
+    const db = DB.get();
+    const producto = db.productos.find(p => p.id === id);
+    if(producto) {
+        carrito.push(producto);
+        actualizarCarritoUI();
+    }
+}
+
+function actualizarCarritoUI() {
+    const container = document.getElementById('ventasCarritoItems');
+    const totalUI = document.getElementById('ventasCarritoTotal');
+    
+    if(carrito.length === 0) {
+        container.innerHTML = `<div class="text-center text-gray-400 py-8">Carrito vacío.</div>`;
+        totalUI.innerText = "$0";
+        return;
+    }
+    
+    container.innerHTML = carrito.map((p, index) => `
+        <div class="flex justify-between bg-white/5 p-2 rounded-lg text-sm">
+            <span>${p.nombre}</span>
+            <span class="text-[var(--neon-cyan)]">$${p.precio}</span>
+        </div>
+    `).join('');
+    
+    const total = carrito.reduce((sum, p) => sum + p.precio, 0);
+    totalUI.innerText = `$${total}`;
+}
+
+function registrarVenta(tipo) {
+    if(carrito.length === 0) return alert('El carrito está vacío.');
+    if(tipo === 'credito' && !clienteSeleccionado) return alert('Debe buscar y seleccionar un cliente para ventas a crédito.');
+    
+    const db = DB.get();
+    const total = carrito.reduce((sum, p) => sum + p.precio, 0);
+    
+    db.ventas.push({
+        id: Date.now(),
+        total: total,
+        tipo: tipo,
+        clienteId: clienteSeleccionado ? clienteSeleccionado.id : null,
+        fecha: new Date().toISOString()
+    });
+    
+    DB.save(db);
+    carrito = [];
+    clienteSeleccionado = null;
+    document.getElementById('ventasClienteInfo').classList.add('hidden');
+    document.getElementById('ventasCedula').value = "";
+    actualizarCarritoUI();
+    alert('Venta procesada con éxito.');
+    renderizarTodo();
+}
+
+function actualizarCierreCaja() {
+    const db = DB.get();
+    const ventasContado = db.ventas.filter(v => v.tipo === 'contado').reduce((sum, v) => sum + v.total, 0);
+    const ventasCredito = db.ventas.filter(v => v.tipo === 'credito').reduce((sum, v) => sum + v.total, 0);
+    const abonosHoy = db.abonos.reduce((sum, a) => sum + a.monto, 0);
+    const baseCaja = db.configuracion.baseCaja || 200000;
+    const totalEsperado = baseCaja + ventasContado + abonosHoy;
+
+    document.getElementById('resumenDia').innerHTML = `
+        <div class="flex justify-between"><span>Ventas Contado:</span><span class="text-green-400">$${ventasContado}</span></div>
+        <div class="flex justify-between"><span>Ventas Crédito:</span><span class="text-purple-400">$${ventasCredito}</span></div>
+        <div class="flex justify-between"><span>Abonos Recibidos:</span><span class="text-cyan-400">$${abonosHoy}</span></div>
+        <hr class="border-white/10 my-2">
+        <div class="flex justify-between font-bold"><span>Total Ventas:</span><span>$${ventasContado + ventasCredito}</span></div>
     `;
 
-    // 2. Render Productos Venta
-    const prodVentaContainer = document.getElementById('productosVenta');
-    prodVentaContainer.innerHTML = data.productos.map(p => `
-        <div class="p-3 bg-white/5 border border-white/10 rounded-xl producto-item cursor-pointer" onclick="alert('Agregado: ${p.nombre}')">
-            <p class="font-semibold text-sm">${p.nombre}</p>
+    document.getElementById('efectivoCaja').innerHTML = `
+        <p>Base Inicial: <strong>$${baseCaja}</strong></p>
+        <p class="text-lg text-[var(--neon-cyan)]">Efectivo Esperado en Caja: <strong>$${totalEsperado}</strong></p>
+    `;
+}
+
+function cuadrarCaja() {
+    const real = parseFloat(document.getElementById('efectivoReal').value);
+    if(isNaN(real)) return alert('Ingrese un valor numérico válido.');
+    alert('Arqueo guardado en el histórico cuántico.');
+}
+
+// ==================== RENDERS GLOBALES ====================
+function renderizarTodo() {
+    const data = DB.get();
+    
+    // Stats Dashboard
+    const statsContainer = document.getElementById('dashboardStats');
+    if(statsContainer) {
+        statsContainer.innerHTML = `
+            <div class="glass-card p-4"><p class="text-xs text-gray-400">Items Inventario</p><p class="text-xl font-bold text-[var(--neon-cyan)]">${data.productos.length}</p></div>
+            <div class="glass-card p-4"><p class="text-xs text-gray-400">Clientes Activos</p><p class="text-xl font-bold text-[var(--neon-magenta)]">${data.clientes.length}</p></div>
+            <div class="glass-card p-4"><p class="text-xs text-gray-400">Total Transacciones</p><p class="text-xl font-bold text-yellow-400">${data.ventas.length}</p></div>
+            <div class="glass-card p-4"><p class="text-xs text-gray-400">Terminal</p><p class="text-xl font-bold text-green-400">Nodo CO</p></div>
+        `;
+    }
+
+    // Vitrina Ventas
+    document.getElementById('productosVenta').innerHTML = data.productos.map(p => `
+        <div class="p-3 bg-white/5 border border-white/10 rounded-xl producto-item cursor-pointer text-left" onclick="agregarAlCarrito(${p.id})">
+            <p class="font-semibold text-sm text-white">${p.nombre}</p>
             <p class="text-xs text-[var(--neon-cyan)]">$${p.precio}</p>
-            <p class="text-[10px] text-gray-400">Disponibles: ${p.stock}</p>
+            <p class="text-[10px] text-gray-400">Stock: ${p.stock}</p>
         </div>
     `).join('');
 
-    // 3. Stock e Inventario Table
+    // Tabla Stock
     document.getElementById('stockTableBody').innerHTML = data.productos.map(p => `
-        <tr><td>${p.sku}</td><td>${p.nombre}</td><td>${p.stock} u</td><td>$${p.precio}</td></tr>
+        <tr><td>${p.sku}</td><td>${p.nombre}</td><td>${p.stock} uds</td><td>$${p.precio}</td></tr>
     `).join('');
 
-    // 4. Cartera Table
+    // Tabla Cartera
     document.getElementById('carteraTableBody').innerHTML = data.clientes.map(c => `
-        <tr><td>${c.nombre}</td><td>${c.cedula}</td><td class="text-red-400">$${c.saldo}</td><td><span class="${c.diasMora > 30 ? 'badge-danger' : 'badge-warning'}">${c.diasMora} días</span></td></tr>
+        <tr><td>${c.nombre}</td><td>${c.cedula}</td><td class="text-red-400">$${c.saldo}</td><td><span class="badge-warning">${c.diasMora} días</span></td><td><button onclick="alert('Abono registrado')" class="text-xs bg-white/10 p-1 rounded">Abonar</button></td></tr>
     `).join('');
+
+    actualizarCierreCaja();
 }
 </script>
 </body>
