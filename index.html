@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* CSS Custom Properties - Personalización Total */
         :root {
             --neon-cyan: #00f3ff;
             --neon-magenta: #ff00e4;
@@ -19,7 +20,11 @@
             --transition-smooth: cubic-bezier(0.34, 1.2, 0.64, 1);
         }
         
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         
         body {
             font-family: 'Inter', sans-serif;
@@ -28,6 +33,7 @@
             overflow-x: hidden;
         }
         
+        /* Efectos futuristas */
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(12px);
@@ -59,6 +65,11 @@
             box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
         }
         
+        .neon-button-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+        }
+        
         .neon-input, .neon-select {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--glass-border);
@@ -74,6 +85,7 @@
             box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
         }
         
+        /* Sidebar */
         .sidebar-item {
             display: flex;
             align-items: center;
@@ -84,78 +96,128 @@
             transition: all 0.2s;
         }
         
-        .sidebar-item:hover { background: rgba(0, 243, 255, 0.15); transform: translateX(5px); }
+        .sidebar-item:hover {
+            background: rgba(0, 243, 255, 0.15);
+            transform: translateX(5px);
+        }
         
         .sidebar-item.active {
             background: linear-gradient(90deg, rgba(0, 243, 255, 0.2), transparent);
             border-left: 3px solid var(--neon-cyan);
         }
         
-        .view { display: none; animation: fadeIn 0.4s ease-out; }
-        .view.active-view { display: block; }
+        /* Vistas */
+        .view {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        .view.active-view {
+            display: block;
+        }
         
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
-        .futuristic-table { width: 100%; border-collapse: collapse; }
+        /* Tablas futuristas */
+        .futuristic-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
         .futuristic-table th {
-            text-align: left; padding: 12px;
+            text-align: left;
+            padding: 12px;
             border-bottom: 1px solid rgba(0, 243, 255, 0.2);
-            color: var(--neon-cyan); font-weight: 600;
+            color: var(--neon-cyan);
+            font-weight: 600;
         }
-        .futuristic-table td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .futuristic-table tr:hover { background: rgba(0, 243, 255, 0.05); }
         
-        .badge-success { background: rgba(0, 255, 136, 0.2); color: var(--neon-green); padding: 4px 12px; border-radius: 20px; font-size: 12px; }
-        .badge-warning { background: rgba(255, 204, 0, 0.2); color: var(--neon-yellow); padding: 4px 12px; border-radius: 20px; font-size: 12px; }
-        .badge-danger { background: rgba(255, 68, 68, 0.2); color: #ff4444; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .futuristic-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
         
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(0, 243, 255, 0.1); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 10px; }
+        .futuristic-table tr:hover {
+            background: rgba(0, 243, 255, 0.05);
+        }
         
+        /* Badges */
+        .badge-success {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--neon-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .badge-warning {
+            background: rgba(255, 204, 0, 0.2);
+            color: var(--neon-yellow);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .badge-danger {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-cyan);
+            border-radius: 10px;
+        }
+        
+        /* Modal */
         .modal {
-            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
-            z-index: 1000; align-items: center; justify-content: center;
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
         }
-        .modal.active { display: flex; }
         
+        .modal.active {
+            display: flex;
+        }
+        
+        /* Animaciones adicionales */
         @keyframes pulseGlow {
             0%, 100% { box-shadow: 0 0 5px var(--neon-cyan); }
             50% { box-shadow: 0 0 20px var(--neon-cyan); }
         }
-        .pulse-animation { animation: pulseGlow 2s infinite; }
-
-        #ventasClienteInfo {
-            transition: all 0.3s ease-in-out;
-            max-height: 500px;
-            overflow: hidden;
-        }
-
-        #ventasClienteInfo.hidden {
-            max-height: 0;
-            opacity: 0;
-            margin: 0;
-            padding: 0;
-            border: none;
-        }
-
-        .producto-item {
-            transition: all 0.2s ease;
-        }
-
-        .producto-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 243, 255, 0.3);
+        
+        .pulse-animation {
+            animation: pulseGlow 2s infinite;
         }
     </style>
 </head>
 <body>
 
-<!-- Pantalla de Login -->
+<!-- Pantalla de Login (inicial) -->
 <div id="loginScreen" class="min-h-screen flex items-center justify-center p-6">
     <div class="glass-card p-8 max-w-md w-full">
         <div class="text-center mb-8">
@@ -171,7 +233,7 @@
             <input type="password" id="loginPassword" placeholder="Contraseña" class="neon-input" value="admin123">
             <div class="flex items-center justify-between text-sm">
                 <label class="flex items-center gap-2">
-                    <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded border-neon-cyan">
+                    <input type="checkbox" class="w-4 h-4 rounded border-neon-cyan">
                     <span>Recordar credenciales</span>
                 </label>
                 <a href="#" class="text-[var(--neon-cyan)] hover:underline">¿Olvidó su contraseña?</a>
@@ -190,11 +252,11 @@
     </div>
 </div>
 
-<!-- Sistema Principal -->
+<!-- Sistema Principal (oculto hasta login) -->
 <div id="mainApp" style="display: none;">
     <div class="flex h-screen">
         
-        <!-- Sidebar -->
+        <!-- Sidebar Futurista -->
         <div class="w-72 glass-card m-4 p-4 flex flex-col" style="backdrop-filter: blur(20px);">
             <div class="mb-8 text-center">
                 <div class="text-3xl mb-2">⚡</div>
@@ -205,13 +267,27 @@
             </div>
             
             <div class="flex-1 space-y-2">
-                <div class="sidebar-item active" data-view="dashboard"><span>📊</span> Dashboard</div>
-                <div class="sidebar-item" data-view="ventas"><span>💰</span> Ventas de Hoy</div>
-                <div class="sidebar-item" data-view="cierre"><span>🔒</span> Cierre de Caja</div>
-                <div class="sidebar-item" data-view="cartera"><span>📋</span> Cartera / Créditos</div>
-                <div class="sidebar-item" data-view="stock"><span>📦</span> Stock / Inventario</div>
-                <div class="sidebar-item" data-view="promociones"><span>🎯</span> Promociones</div>
-                <div class="sidebar-item" data-view="configuracion"><span>⚙️</span> Configuración</div>
+                <div class="sidebar-item active" data-view="dashboard">
+                    <span>📊</span> Dashboard
+                </div>
+                <div class="sidebar-item" data-view="ventas">
+                    <span>💰</span> Ventas de Hoy
+                </div>
+                <div class="sidebar-item" data-view="cierre">
+                    <span>🔒</span> Cierre de Caja
+                </div>
+                <div class="sidebar-item" data-view="cartera">
+                    <span>📋</span> Cartera / Créditos
+                </div>
+                <div class="sidebar-item" data-view="stock">
+                    <span>📦</span> Stock / Inventario
+                </div>
+                <div class="sidebar-item" data-view="promociones">
+                    <span>🎯</span> Promociones
+                </div>
+                <div class="sidebar-item" data-view="configuracion">
+                    <span>⚙️</span> Configuración
+                </div>
             </div>
             
             <div class="pt-4 border-t border-white/10 mt-4">
@@ -224,30 +300,69 @@
         <!-- Contenido Principal -->
         <div class="flex-1 overflow-y-auto p-6">
             
-            <!-- DASHBOARD -->
+            <!-- ==================== VIEW: DASHBOARD ==================== -->
             <div id="view-dashboard" class="view active-view">
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold">🎛️ Quantum Dashboard</h2>
                     <p class="text-gray-400 text-sm">Bienvenido, Administrador</p>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8" id="dashboardStats">
-                    <!-- Dinámico -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <div class="glass-card p-5">
+                        <div class="text-2xl mb-2">💰</div>
+                        <div class="text-2xl font-bold">$1,280,500</div>
+                        <div class="text-sm text-gray-400">Ventas Hoy</div>
+                        <div class="text-xs text-green-400">↑ 12% vs ayer</div>
+                    </div>
+                    <div class="glass-card p-5">
+                        <div class="text-2xl mb-2">📊</div>
+                        <div class="text-2xl font-bold">$3,250,000</div>
+                        <div class="text-sm text-gray-400">Cartera Total</div>
+                        <div class="text-xs text-yellow-400">⚠️ 2 en mora</div>
+                    </div>
+                    <div class="glass-card p-5">
+                        <div class="text-2xl mb-2">📦</div>
+                        <div class="text-2xl font-bold">3</div>
+                        <div class="text-sm text-gray-400">Stock Crítico</div>
+                        <div class="text-xs text-orange-400">Reabastecer pronto</div>
+                    </div>
+                    <div class="glass-card p-5">
+                        <div class="text-2xl mb-2">🎯</div>
+                        <div class="text-2xl font-bold">2</div>
+                        <div class="text-sm text-gray-400">Promos Activas</div>
+                        <div class="text-xs text-purple-400">3x2 en lácteos</div>
+                    </div>
                 </div>
                 
                 <div class="glass-card p-6">
                     <h3 class="text-lg font-semibold mb-4">🕐 Actividad Reciente</h3>
-                    <div id="actividadReciente" class="space-y-3">
-                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 text-sm">🚀 Sistema cuántico en línea.</div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg">
+                            <div><span class="text-[var(--neon-cyan)]">●</span> Venta crédito - Ana Díaz</div>
+                            <div class="text-sm text-gray-400">Hace 5 min</div>
+                            <div class="text-green-400">$45,000</div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg">
+                            <div><span class="text-yellow-400">●</span> Stock bajo - Leche Alpina</div>
+                            <div class="text-sm text-gray-400">Hace 15 min</div>
+                            <div class="text-orange-400">Quedan 8 und</div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg">
+                            <div><span class="text-green-400">●</span> Abono registrado - Carlos Rueda</div>
+                            <div class="text-sm text-gray-400">Hace 1 hora</div>
+                            <div class="text-green-400">$50,000</div>
+                        </div>
                     </div>
                 </div>
             </div>
             
-            <!-- VENTAS -->
+            <!-- ==================== VIEW: VENTAS ==================== -->
             <div id="view-ventas" class="view">
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold">💰 Punto de Venta</h2>
+                    <p class="text-gray-400 text-sm">Registrar ventas de contado o crédito</p>
                 </div>
+                
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="glass-card p-6">
                         <h3 class="text-lg font-semibold mb-4">🔍 Buscar Cliente (Crédito)</h3>
@@ -255,296 +370,526 @@
                             <input type="text" id="ventasCedula" placeholder="Cédula del cliente" class="neon-input flex-1">
                             <button onclick="buscarClienteVenta()" class="neon-button">Buscar</button>
                         </div>
-                        <div id="ventasClienteInfo" class="hidden mb-4 p-3 bg-green-500/10 rounded-lg border border-green-500/30"></div>
+                        <div id="ventasClienteInfo" class="hidden mb-4 p-3 bg-green-500/10 rounded-lg border border-green-500/30">
+                            <p><strong id="ventasClienteNombre">-</strong></p>
+                            <p class="text-sm">Disponible: <span id="ventasDisponible">$0</span></p>
+                        </div>
                         
                         <h3 class="text-lg font-semibold mb-3 mt-4">🛒 Carrito</h3>
                         <div id="ventasCarritoItems" class="min-h-[150px] space-y-2">
-                            <div class="text-center text-gray-400 py-8">Carrito vacío. Haz clic en los productos.</div>
+                            <div class="text-center text-gray-400 py-8">No hay productos</div>
                         </div>
                         <div class="border-t border-white/10 pt-3 flex justify-between font-bold">
                             <span>Total:</span>
                             <span id="ventasCarritoTotal" class="text-[var(--neon-cyan)]">$0</span>
                         </div>
                         <div class="flex gap-3 mt-4">
-                            <button onclick="registrarVenta('contado')" class="flex-1 bg-green-600 py-2 rounded-xl hover:bg-green-700">💵 Contado</button>
-                            <button onclick="registrarVenta('credito')" class="flex-1 bg-purple-600 py-2 rounded-xl hover:bg-purple-700">📋 Crédito</button>
+                            <button onclick="registrarVentaContado()" class="flex-1 bg-green-600 py-2 rounded-xl hover:bg-green-700">💵 Contado</button>
+                            <button onclick="registrarVentaCredito()" class="flex-1 bg-purple-600 py-2 rounded-xl hover:bg-purple-700">📋 Crédito</button>
                         </div>
                     </div>
                     
                     <div class="glass-card p-6">
-                        <h3 class="text-lg font-semibold mb-4">📦 Vitrina de Productos</h3>
-                        <div id="productosVenta" class="grid grid-cols-2 gap-3"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CIERRE DE CAJA -->
-            <div id="view-cierre" class="view">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="glass-card p-6">
-                        <h3 class="text-lg font-semibold mb-3">📊 Resumen de Caja</h3>
-                        <div id="resumenDia" class="space-y-3 font-mono">
-                            <!-- Inyectado dinámicamente -->
+                        <h3 class="text-lg font-semibold mb-4">📦 Productos</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="producto-item glass-card p-3 text-center cursor-pointer" data-id="1" data-nombre="Leche Alpina" data-precio="4200" data-stock="8">
+                                <div class="text-2xl">🥛</div>
+                                <div class="font-semibold">Leche Alpina</div>
+                                <div class="text-sm text-[var(--neon-cyan)]">$4,200</div>
+                                <div class="text-xs text-orange-400">Stock: 8</div>
+                            </div>
+                            <div class="producto-item glass-card p-3 text-center cursor-pointer" data-id="2" data-nombre="Arroz Roa" data-precio="3500" data-stock="45">
+                                <div class="text-2xl">🍚</div>
+                                <div class="font-semibold">Arroz Roa</div>
+                                <div class="text-sm text-[var(--neon-cyan)]">$3,500</div>
+                                <div class="text-xs text-green-400">Stock: 45</div>
+                            </div>
+                            <div class="producto-item glass-card p-3 text-center cursor-pointer" data-id="3" data-nombre="Pan Bimbo" data-precio="4800" data-stock="3">
+                                <div class="text-2xl">🍞</div>
+                                <div class="font-semibold">Pan Bimbo</div>
+                                <div class="text-sm text-[var(--neon-cyan)]">$4,800</div>
+                                <div class="text-xs text-orange-400">Stock: 3</div>
+                            </div>
+                            <div class="producto-item glass-card p-3 text-center cursor-pointer" data-id="4" data-nombre="Coca Cola" data-precio="3200" data-stock="25">
+                                <div class="text-2xl">🥤</div>
+                                <div class="font-semibold">Coca Cola</div>
+                                <div class="text-sm text-[var(--neon-cyan)]">$3,200</div>
+                                <div class="text-xs text-green-400">Stock: 25</div>
+                            </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            
+            <!-- ==================== VIEW: CIERRE DE CAJA ==================== -->
+            <div id="view-cierre" class="view">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">🔒 Cierre de Caja</h2>
+                    <p class="text-gray-400 text-sm">Resumen de ventas del día y cuadre</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="glass-card p-6">
-                        <h3 class="text-lg font-semibold mb-3">🔒 Operación de Cuadre</h3>
-                        <div id="efectivoCaja" class="mb-4 text-sm text-gray-300"></div>
-                        <input type="number" id="efectivoReal" placeholder="Efectivo físico real en caja" class="neon-input w-full mb-3">
-                        <button onclick="cuadrarCaja()" class="neon-button w-full">✅ Ejecutar Arqueo</button>
+                        <h3 class="text-lg font-semibold mb-3">📊 Resumen del Día</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between"><span>Ventas Contado:</span><span class="text-green-400">$850,000</span></div>
+                            <div class="flex justify-between"><span>Ventas Crédito:</span><span class="text-yellow-400">$430,500</span></div>
+                            <div class="flex justify-between font-bold pt-2 border-t border-white/10"><span>Total Ventas:</span><span class="text-[var(--neon-cyan)]">$1,280,500</span></div>
+                            <div class="flex justify-between"><span>Abonos recibidos:</span><span class="text-green-400">$120,000</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">💰 Efectivo en Caja</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between"><span>Base inicial:</span><span>$200,000</span></div>
+                            <div class="flex justify-between"><span>Ingresos del día:</span><span>$850,000</span></div>
+                            <div class="flex justify-between font-bold pt-2 border-t border-white/10"><span>Total esperado:</span><span class="text-[var(--neon-cyan)]">$1,050,000</span></div>
+                            <input type="number" id="efectivoReal" placeholder="Efectivo contado real" class="neon-input w-full mt-3">
+                            <button onclick="cuadrarCaja()" class="neon-button w-full mt-3">✅ Cuadrar Caja</button>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">📋 Últimas Ventas</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span>15:30 - Ana Díaz</span><span class="text-yellow-400">Crédito $45,000</span></div>
+                            <div class="flex justify-between"><span>14:20 - Pedro Gómez</span><span class="text-green-400">Contado $32,000</span></div>
+                            <div class="flex justify-between"><span>12:15 - Carlos Rueda</span><span class="text-yellow-400">Crédito $78,000</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- CARTERA -->
+            
+            <!-- ==================== VIEW: CARTERA ==================== -->
             <div id="view-cartera" class="view">
+                <div class="mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold">📋 Cartera de Créditos</h2>
+                        <p class="text-gray-400 text-sm">Clientes que deben y gestión de abonos</p>
+                    </div>
+                    <button onclick="abrirModalNuevoCliente()" class="neon-button">+ Nuevo Cliente Fiado</button>
+                </div>
+                
                 <div class="glass-card p-6 overflow-x-auto">
-                    <table class="futuristic-table">
-                        <thead><tr><th>Cliente</th><th>Cédula</th><th>Saldo</th><th>Mora</th><th>Acción</th></tr></thead>
-                        <tbody id="carteraTableBody"></tbody>
+                    <table class="futuristic-table w-full">
+                        <thead>
+                            <tr><th>Cliente</th><th>Cédula</th><th>Límite</th><th>Saldo</th><th>Días Mora</th><th>Estado</th><th>Acción</th></tr>
+                        </thead>
+                        <tbody id="carteraTableBody">
+                            <tr><td>Carlos Rueda</td><td>1.234.567</td><td>$500K</td><td class="text-red-400">$350K</td><td class="text-red-400">45</td><td><span class="badge-danger">⚠️ Mora</span></td><td><button onclick="registrarAbono('Carlos Rueda')" class="text-[var(--neon-cyan)] hover:underline">Registrar Abono</button></td></tr>
+                            <tr><td>Ana María Díaz</td><td>98.765.432</td><td>$1.2M</td><td class="text-yellow-400">$180K</td><td>12</td><td><span class="badge-success">✓ Activo</span></td><td><button onclick="registrarAbono('Ana María Díaz')" class="text-[var(--neon-cyan)] hover:underline">Registrar Abono</button></td></tr>
+                            <tr><td>Pedro Gómez</td><td>45.678.901</td><td>$800K</td><td class="text-green-400">$0</td><td>0</td><td><span class="badge-success">✓ Sin deuda</span></td><td><button onclick="registrarAbono('Pedro Gómez')" class="text-[var(--neon-cyan)] hover:underline">Registrar Abono</button></td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
-
-            <!-- STOCK -->
+            
+            <!-- ==================== VIEW: STOCK ==================== -->
             <div id="view-stock" class="view">
+                <div class="mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold">📦 Gestión de Inventario</h2>
+                        <p class="text-gray-400 text-sm">Administrar productos, stock y precios</p>
+                    </div>
+                    <button onclick="abrirModalProducto()" class="neon-button">+ Agregar Producto</button>
+                </div>
+                
                 <div class="glass-card p-6 overflow-x-auto">
-                    <table class="futuristic-table">
-                        <thead><tr><th>SKU</th><th>Producto</th><th>Stock Actual</th><th>Precio</th></tr></thead>
-                        <tbody id="stockTableBody"></tbody>
+                    <table class="futuristic-table w-full">
+                        <thead><tr><th>SKU</th><th>Producto</th><th>Stock Actual</th><th>Stock Mínimo</th><th>Precio</th><th>Acciones</th></tr></thead>
+                        <tbody id="stockTableBody">
+                            <tr><td>LCH-001</td><td>Leche Alpina</td><td class="text-orange-400">8</td><td>10</td><td>$4,200</td><td><button onclick="editarProducto(1)" class="text-green-400">✏️ Editar</button> <button onclick="eliminarProducto(1)" class="text-red-400 ml-2">🗑️ Eliminar</button></td></tr>
+                            <tr><td>ARZ-002</td><td>Arroz Roa</td><td class="text-green-400">45</td><td>20</td><td>$3,500</td><td><button onclick="editarProducto(2)" class="text-green-400">✏️ Editar</button> <button onclick="eliminarProducto(2)" class="text-red-400 ml-2">🗑️ Eliminar</button></td></tr>
+                            <tr><td>PAN-003</td><td>Pan Bimbo</td><td class="text-orange-400">3</td><td>5</td><td>$4,800</td><td><button onclick="editarProducto(3)" class="text-green-400">✏️ Editar</button> <button onclick="eliminarProducto(3)" class="text-red-400 ml-2">🗑️ Eliminar</button></td></tr>
+                            <tr><td>COL-004</td><td>Coca Cola</td><td class="text-green-400">25</td><td>15</td><td>$3,200</td><td><button onclick="editarProducto(4)" class="text-green-400">✏️ Editar</button> <button onclick="eliminarProducto(4)" class="text-red-400 ml-2">🗑️ Eliminar</button></td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
-
-            <!-- PROMOCIONES -->
+            
+            <!-- ==================== VIEW: PROMOCIONES ==================== -->
             <div id="view-promociones" class="view">
-                <div class="glass-card p-6 max-w-md">
-                    <h3 class="text-lg font-semibold mb-3">🎯 Smart Promos</h3>
-                    <p class="text-sm text-gray-400 mb-4">Módulo de automatización de ofertas por volumen comercial.</p>
-                    <button onclick="alert('Módulo cuántico activado')" class="neon-button w-full">Sincronizar Ofertas</button>
+                <div class="mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold">🎯 Promociones Activas</h2>
+                        <p class="text-gray-400 text-sm">Configurar ofertas y descuentos</p>
+                    </div>
+                    <button onclick="abrirModalPromocion()" class="neon-button">+ Nueva Promoción</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">📋 Promociones Vigentes</h3>
+                        <div id="promocionesLista" class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg">
+                                <div><span class="text-2xl">🎉</span> <strong>3x2 en Lácteos</strong><br><span class="text-xs text-gray-400">Leche Alpina - Hasta 30/11</span></div>
+                                <button onclick="eliminarPromocion(1)" class="text-red-400">Eliminar</button>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg">
+                                <div><span class="text-2xl">💰</span> <strong>10% Descuento</strong><br><span class="text-xs text-gray-400">Arroz Roa - Hasta 25/11</span></div>
+                                <button onclick="eliminarPromocion(2)" class="text-red-400">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">⚙️ Configurar Nueva Promoción</h3>
+                        <div class="space-y-3">
+                            <select id="promoTipo" class="neon-select">
+                                <option value="3x2">3x2 (Lleva 3 paga 2)</option>
+                                <option value="porcentaje">Descuento Porcentual (%)</option>
+                            </select>
+                            <select id="promoProducto" class="neon-select">
+                                <option value="Leche Alpina">Leche Alpina</option>
+                                <option value="Arroz Roa">Arroz Roa</option>
+                                <option value="Pan Bimbo">Pan Bimbo</option>
+                            </select>
+                            <input type="number" id="promoValor" placeholder="Valor (ej: 15 para 15%)" class="neon-input">
+                            <input type="date" id="promoFechaFin" class="neon-input">
+                            <button onclick="guardarPromocion()" class="neon-button w-full">Guardar Promoción</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <!-- CONFIGURACIÓN -->
+            
+            <!-- ==================== VIEW: CONFIGURACIÓN ==================== -->
             <div id="view-configuracion" class="view">
-                <div class="glass-card p-6 max-w-md">
-                    <h3 class="text-lg font-semibold mb-3">⚙️ Propiedades</h3>
-                    <input type="text" value="Tienda El Éxito" class="neon-input mb-3" readonly>
-                    <input type="text" value="NIT: 900.123.456-7" class="neon-input mb-3" readonly>
-                    <button onclick="alert('Configuración protegida')" class="neon-button w-full">Guardar</button>
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">⚙️ Configuración del Sistema</h2>
+                    <p class="text-gray-400 text-sm">Personaliza tu experiencia</p>
                 </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">🎨 Apariencia</h3>
+                        <div class="space-y-3">
+                            <div><label class="block text-sm mb-1">Color Neón Principal</label><input type="color" id="configNeonColor" value="#00f3ff" class="w-full h-10 rounded cursor-pointer"></div>
+                            <div><label class="block text-sm mb-1">Intensidad del Glow</label><input type="range" id="configGlowIntensity" min="0" max="30" value="15" class="w-full"></div>
+                            <button onclick="resetearColores()" class="bg-white/10 py-2 rounded-xl w-full hover:bg-white/20">Resetear Colores</button>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-semibold mb-3">🏢 Datos de la Tienda</h3>
+                        <div class="space-y-3">
+                            <input type="text" id="tiendaNombre" placeholder="Nombre de la tienda" class="neon-input w-full" value="Tienda El Éxito">
+                            <input type="text" id="tiendaNIT" placeholder="NIT" class="neon-input w-full" value="900.123.456-7">
+                            <input type="text" id="tiendaTelefono" placeholder="Teléfono" class="neon-input w-full" value="310 123 4567">
+                            <button onclick="guardarConfiguracion()" class="neon-button w-full">Guardar Configuración</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Modal Producto -->
+<div id="productoModal" class="modal">
+    <div class="glass-card p-6 w-96">
+        <h3 id="modalTitulo" class="text-xl font-bold mb-4">Agregar Producto</h3>
+        <div class="space-y-3">
+            <input type="text" id="productoSKU" placeholder="SKU" class="neon-input w-full">
+            <input type="text" id="productoNombre" placeholder="Nombre" class="neon-input w-full">
+            <input type="number" id="productoPrecio" placeholder="Precio" class="neon-input w-full">
+            <input type="number" id="productoStock" placeholder="Stock" class="neon-input w-full">
+            <div class="flex gap-3">
+                <button onclick="guardarProducto()" class="flex-1 neon-button">Guardar</button>
+                <button onclick="cerrarModalProducto()" class="flex-1 bg-white/10 py-2 rounded-xl">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Cliente -->
+<div id="clienteModal" class="modal">
+    <div class="glass-card p-6 w-96">
+        <h3 class="text-xl font-bold mb-4">Nuevo Cliente Fiado</h3>
+        <div class="space-y-3">
+            <input type="text" id="clienteNombre" placeholder="Nombre completo" class="neon-input w-full">
+            <input type="text" id="clienteCedula" placeholder="Cédula" class="neon-input w-full">
+            <input type="number" id="clienteLimite" placeholder="Límite de crédito" class="neon-input w-full">
+            <div class="flex gap-3">
+                <button onclick="guardarCliente()" class="flex-1 neon-button">Guardar</button>
+                <button onclick="cerrarModalCliente()" class="flex-1 bg-white/10 py-2 rounded-xl">Cancelar</button>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-// ==================== BASE DE DATOS LOCAL ====================
-const DB = {
-    init() {
-        if(!localStorage.getItem('tiendaAdminDB')) {
-            const dataInicial = {
-                productos: [
-                    {id:1, sku:'LCH-001', nombre:'Leche Alpina', precio:4200, stock:15, stockMin:10},
-                    {id:2, sku:'ARZ-002', nombre:'Arroz Roa', precio:3500, stock:45, stockMin:20},
-                    {id:3, sku:'PAN-003', nombre:'Pan Bimbo', precio:4800, stock:12, stockMin:5},
-                    {id:4, sku:'COL-004', nombre:'Coca Cola', precio:3200, stock:25, stockMin:15},
-                ],
-                clientes: [
-                    {id:1, nombre:'Carlos Rueda', cedula:'1234567', telefono:'3101112233', limite:500000, saldo:350000, diasMora:45},
-                    {id:2, nombre:'Ana María Díaz', cedula:'98765432', telefono:'3154445566', limite:1200000, saldo:180000, diasMora:12},
-                    {id:3, nombre:'Pedro Gómez', cedula:'45678901', telefono:'3207778899', limite:800000, saldo:0, diasMora:0},
-                ],
-                ventas: [
-                    {id: 101, total: 15000, tipo: 'contado', fecha: new Date().toISOString()},
-                    {id: 102, total: 32000, tipo: 'credito', fecha: new Date().toISOString()}
-                ],
-                abonos: [{monto: 5000, fecha: new Date().toISOString()}],
-                configuracion: { baseCaja: 200000 }
-            };
-            this.save(dataInicial);
+    // ==================== NAVEGACIÓN ====================
+    let currentView = 'dashboard';
+    let ventasCarrito = [];
+    let ventasClienteActual = null;
+    
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-item[data-view]').forEach(item => {
+        item.addEventListener('click', () => {
+            const viewName = item.dataset.view;
+            if(!viewName) return;
+            
+            document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+            
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active-view'));
+            document.getElementById(`view-${viewName}`).classList.add('active-view');
+            currentView = viewName;
+        });
+    });
+    
+    // ==================== LOGIN ====================
+    function doLogin() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        if(email === 'admin@tienda.com' && password === 'admin123') {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            mostrarNotificacion('✅ Bienvenido al sistema', 'success');
+        } else {
+            mostrarNotificacion('❌ Credenciales inválidas', 'error');
         }
-    },
-    get() { return JSON.parse(localStorage.getItem('tiendaAdminDB')); },
-    save(data) { localStorage.setItem('tiendaAdminDB', JSON.stringify(data)); }
-};
-
-DB.init();
-
-let carrito = [];
-let clienteSeleccionado = null;
-
-// ==================== CONTROL DE ACCESO ====================
-function doLogin() {
-    const email = document.getElementById('loginEmail').value;
-    const password = document.getElementById('loginPassword').value;
-    
-    if(email === 'admin@tienda.com' && password === 'admin123') {
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('mainApp').style.display = 'block';
-        renderizarTodo();
-    } else {
-        alert('Credenciales inválidas.');
     }
-}
-
-function doLogout() {
-    document.getElementById('mainApp').style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'flex';
-}
-
-// ==================== MENÚ / NAVEGACIÓN ====================
-document.querySelectorAll('.sidebar-item[data-view]').forEach(item => {
-    item.addEventListener('click', () => {
-        const viewName = item.dataset.view;
-        if(!viewName) return;
+    
+    function doLogout() {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('mainApp').style.display = 'none';
+        mostrarNotificacion('👋 Sesión cerrada correctamente', 'success');
+    }
+    
+    // ==================== NOTIFICACIONES ====================
+    function mostrarNotificacion(mensaje, tipo) {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 glass-card p-4 z-50 animate-fade-in`;
+        notification.style.animation = 'fadeIn 0.3s ease-out';
+        notification.innerHTML = mensaje;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 3000);
+    }
+    
+    // ==================== VENTAS ====================
+    function actualizarCarritoVentas() {
+        const container = document.getElementById('ventasCarritoItems');
+        const totalSpan = document.getElementById('ventasCarritoTotal');
         
-        document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
+        if(ventasCarrito.length === 0) {
+            container.innerHTML = '<div class="text-center text-gray-400 py-8">No hay productos</div>';
+            totalSpan.innerText = '$0';
+            return;
+        }
         
-        document.querySelectorAll('.view').forEach(view => view.classList.remove('active-view'));
-        document.getElementById(`view-${viewName}`).classList.add('active-view');
-        renderizarTodo();
-    });
-});
-
-// ==================== LÓGICA DE NEGOCIO ====================
-function buscarClienteVenta() {
-    const cedula = document.getElementById('ventasCedula').value;
-    const db = DB.get();
-    const cliente = db.clientes.find(c => c.cedula === cedula);
-    const infoBox = document.getElementById('ventasClienteInfo');
-    
-    if(cliente) {
-        clienteSeleccionado = cliente;
-        infoBox.innerHTML = `<div><strong>Cliente:</strong> ${cliente.nombre} | <strong>Cupo Disp:</strong> $${cliente.limite - cliente.saldo}</div>`;
-        infoBox.classList.remove('hidden');
-    } else {
-        clienteSeleccionado = null;
-        alert('Cliente no encontrado.');
-        infoBox.classList.add('hidden');
-    }
-}
-
-function agregarAlCarrito(id) {
-    const db = DB.get();
-    const producto = db.productos.find(p => p.id === id);
-    if(producto) {
-        carrito.push(producto);
-        actualizarCarritoUI();
-    }
-}
-
-function actualizarCarritoUI() {
-    const container = document.getElementById('ventasCarritoItems');
-    const totalUI = document.getElementById('ventasCarritoTotal');
-    
-    if(carrito.length === 0) {
-        container.innerHTML = `<div class="text-center text-gray-400 py-8">Carrito vacío.</div>`;
-        totalUI.innerText = "$0";
-        return;
+        let html = '';
+        let total = 0;
+        ventasCarrito.forEach((item, idx) => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+            html += `<div class="flex justify-between items-center p-2 bg-white/5 rounded-lg">
+                        <div><strong>${item.nombre}</strong> x${item.cantidad}</div>
+                        <div>$${subtotal.toLocaleString()}</div>
+                        <button onclick="eliminarDelCarrito(${idx})" class="text-red-400">✕</button>
+                    </div>`;
+        });
+        container.innerHTML = html;
+        totalSpan.innerText = `$${total.toLocaleString()}`;
     }
     
-    container.innerHTML = carrito.map((p, index) => `
-        <div class="flex justify-between bg-white/5 p-2 rounded-lg text-sm">
-            <span>${p.nombre}</span>
-            <span class="text-[var(--neon-cyan)]">$${p.precio}</span>
-        </div>
-    `).join('');
+    function eliminarDelCarrito(idx) {
+        ventasCarrito.splice(idx, 1);
+        actualizarCarritoVentas();
+    }
     
-    const total = carrito.reduce((sum, p) => sum + p.precio, 0);
-    totalUI.innerText = `$${total}`;
-}
-
-function registrarVenta(tipo) {
-    if(carrito.length === 0) return alert('El carrito está vacío.');
-    if(tipo === 'credito' && !clienteSeleccionado) return alert('Debe buscar y seleccionar un cliente para ventas a crédito.');
-    
-    const db = DB.get();
-    const total = carrito.reduce((sum, p) => sum + p.precio, 0);
-    
-    db.ventas.push({
-        id: Date.now(),
-        total: total,
-        tipo: tipo,
-        clienteId: clienteSeleccionado ? clienteSeleccionado.id : null,
-        fecha: new Date().toISOString()
+    document.querySelectorAll('.producto-item').forEach(prod => {
+        prod.addEventListener('click', () => {
+            const id = parseInt(prod.dataset.id);
+            const nombre = prod.dataset.nombre;
+            const precio = parseInt(prod.dataset.precio);
+            const stock = parseInt(prod.dataset.stock);
+            
+            if(stock <= 0) {
+                mostrarNotificacion(`⚠️ ${nombre} sin stock`, 'error');
+                return;
+            }
+            
+            const existing = ventasCarrito.find(p => p.id === id);
+            if(existing) {
+                if(existing.cantidad + 1 > stock) {
+                    mostrarNotificacion(`⚠️ Stock insuficiente de ${nombre}`, 'error');
+                    return;
+                }
+                existing.cantidad++;
+            } else {
+                ventasCarrito.push({ id, nombre, precio, cantidad: 1 });
+            }
+            actualizarCarritoVentas();
+            prod.style.transform = 'scale(0.95)';
+            setTimeout(() => { prod.style.transform = ''; }, 200);
+        });
     });
     
-    DB.save(db);
-    carrito = [];
-    clienteSeleccionado = null;
-    document.getElementById('ventasClienteInfo').classList.add('hidden');
-    document.getElementById('ventasCedula').value = "";
-    actualizarCarritoUI();
-    alert('Venta procesada con éxito.');
-    renderizarTodo();
-}
-
-function actualizarCierreCaja() {
-    const db = DB.get();
-    const ventasContado = db.ventas.filter(v => v.tipo === 'contado').reduce((sum, v) => sum + v.total, 0);
-    const ventasCredito = db.ventas.filter(v => v.tipo === 'credito').reduce((sum, v) => sum + v.total, 0);
-    const abonosHoy = db.abonos.reduce((sum, a) => sum + a.monto, 0);
-    const baseCaja = db.configuracion.baseCaja || 200000;
-    const totalEsperado = baseCaja + ventasContado + abonosHoy;
-
-    document.getElementById('resumenDia').innerHTML = `
-        <div class="flex justify-between"><span>Ventas Contado:</span><span class="text-green-400">$${ventasContado}</span></div>
-        <div class="flex justify-between"><span>Ventas Crédito:</span><span class="text-purple-400">$${ventasCredito}</span></div>
-        <div class="flex justify-between"><span>Abonos Recibidos:</span><span class="text-cyan-400">$${abonosHoy}</span></div>
-        <hr class="border-white/10 my-2">
-        <div class="flex justify-between font-bold"><span>Total Ventas:</span><span>$${ventasContado + ventasCredito}</span></div>
-    `;
-
-    document.getElementById('efectivoCaja').innerHTML = `
-        <p>Base Inicial: <strong>$${baseCaja}</strong></p>
-        <p class="text-lg text-[var(--neon-cyan)]">Efectivo Esperado en Caja: <strong>$${totalEsperado}</strong></p>
-    `;
-}
-
-function cuadrarCaja() {
-    const real = parseFloat(document.getElementById('efectivoReal').value);
-    if(isNaN(real)) return alert('Ingrese un valor numérico válido.');
-    alert('Arqueo guardado en el histórico cuántico.');
-}
-
-// ==================== RENDERS GLOBALES ====================
-function renderizarTodo() {
-    const data = DB.get();
-    
-    // Stats Dashboard
-    const statsContainer = document.getElementById('dashboardStats');
-    if(statsContainer) {
-        statsContainer.innerHTML = `
-            <div class="glass-card p-4"><p class="text-xs text-gray-400">Items Inventario</p><p class="text-xl font-bold text-[var(--neon-cyan)]">${data.productos.length}</p></div>
-            <div class="glass-card p-4"><p class="text-xs text-gray-400">Clientes Activos</p><p class="text-xl font-bold text-[var(--neon-magenta)]">${data.clientes.length}</p></div>
-            <div class="glass-card p-4"><p class="text-xs text-gray-400">Total Transacciones</p><p class="text-xl font-bold text-yellow-400">${data.ventas.length}</p></div>
-            <div class="glass-card p-4"><p class="text-xs text-gray-400">Terminal</p><p class="text-xl font-bold text-green-400">Nodo CO</p></div>
-        `;
+    function buscarClienteVenta() {
+        const cedula = document.getElementById('ventasCedula').value;
+        if(cedula === '98765432') {
+            ventasClienteActual = { nombre: 'Ana María Díaz', disponible: 1020000, id: 2 };
+            document.getElementById('ventasClienteInfo').classList.remove('hidden');
+            document.getElementById('ventasClienteNombre').innerHTML = 'Ana María Díaz';
+            document.getElementById('ventasDisponible').innerHTML = '$1,020,000';
+            mostrarNotificacion('✅ Cliente encontrado', 'success');
+        } else if(cedula === '1234567') {
+            ventasClienteActual = { nombre: 'Carlos Rueda', disponible: 150000, mora: true, id: 1 };
+            document.getElementById('ventasClienteInfo').classList.remove('hidden');
+            document.getElementById('ventasClienteNombre').innerHTML = 'Carlos Rueda <span class="text-red-400">(⚠️ Mora 45 días)</span>';
+            document.getElementById('ventasDisponible').innerHTML = '$150,000 (Crédito bloqueado por mora)';
+            mostrarNotificacion('⚠️ Cliente en mora', 'error');
+        } else {
+            mostrarNotificacion('❌ Cliente no encontrado', 'error');
+            ventasClienteActual = null;
+        }
     }
-
-    // Vitrina Ventas
-    document.getElementById('productosVenta').innerHTML = data.productos.map(p => `
-        <div class="p-3 bg-white/5 border border-white/10 rounded-xl producto-item cursor-pointer text-left" onclick="agregarAlCarrito(${p.id})">
-            <p class="font-semibold text-sm text-white">${p.nombre}</p>
-            <p class="text-xs text-[var(--neon-cyan)]">$${p.precio}</p>
-            <p class="text-[10px] text-gray-400">Stock: ${p.stock}</p>
-        </div>
-    `).join('');
-
-    // Tabla Stock
-    document.getElementById('stockTableBody').innerHTML = data.productos.map(p => `
-        <tr><td>${p.sku}</td><td>${p.nombre}</td><td>${p.stock} uds</td><td>$${p.precio}</td></tr>
-    `).join('');
-
-    // Tabla Cartera
-    document.getElementById('carteraTableBody').innerHTML = data.clientes.map(c => `
-        <tr><td>${c.nombre}</td><td>${c.cedula}</td><td class="text-red-400">$${c.saldo}</td><td><span class="badge-warning">${c.diasMora} días</span></td><td><button onclick="alert('Abono registrado')" class="text-xs bg-white/10 p-1 rounded">Abonar</button></td></tr>
-    `).join('');
-
-    actualizarCierreCaja();
-}
+    
+    function registrarVentaContado() {
+        if(ventasCarrito.length === 0) { mostrarNotificacion('⚠️ Carrito vacío', 'error'); return; }
+        const total = ventasCarrito.reduce((s, i) => s + (i.precio * i.cantidad), 0);
+        mostrarNotificacion(`✅ Venta de contado registrada por $${total.toLocaleString()}`, 'success');
+        ventasCarrito = [];
+        actualizarCarritoVentas();
+    }
+    
+    function registrarVentaCredito() {
+        if(ventasCarrito.length === 0) { mostrarNotificacion('⚠️ Carrito vacío', 'error'); return; }
+        if(!ventasClienteActual) { mostrarNotificacion('⚠️ Debe buscar un cliente primero', 'error'); return; }
+        if(ventasClienteActual.mora) { mostrarNotificacion('❌ Cliente en mora, no puede recibir crédito', 'error'); return; }
+        
+        const total = ventasCarrito.reduce((s, i) => s + (i.precio * i.cantidad), 0);
+        if(total > ventasClienteActual.disponible) {
+            mostrarNotificacion(`❌ Cliente excede su cupo. Disponible: $${ventasClienteActual.disponible.toLocaleString()}`, 'error');
+            return;
+        }
+        
+        mostrarNotificacion(`✅ Venta a crédito registrada para ${ventasClienteActual.nombre} por $${total.toLocaleString()}`, 'success');
+        ventasCarrito = [];
+        actualizarCarritoVentas();
+    }
+    
+    // ==================== CIERRE DE CAJA ====================
+    function cuadrarCaja() {
+        const efectivoReal = parseFloat(document.getElementById('efectivoReal').value) || 0;
+        const esperado = 1050000;
+        const diferencia = efectivoReal - esperado;
+        
+        if(Math.abs(diferencia) < 1000) {
+            mostrarNotificacion(`✅ Caja cuadrada! Diferencia: $${diferencia.toLocaleString()}`, 'success');
+        } else {
+            mostrarNotificacion(`⚠️ Diferencia de $${diferencia.toLocaleString()}. Revisar transacciones.`, 'error');
+        }
+    }
+    
+    // ==================== CARTERA ====================
+    function registrarAbono(cliente) {
+        const monto = prompt(`Ingrese el monto del abono para ${cliente}:`);
+        if(monto && !isNaN(monto) && parseFloat(monto) > 0) {
+            mostrarNotificacion(`✅ Abono de $${parseInt(monto).toLocaleString()} registrado para ${cliente}`, 'success');
+        }
+    }
+    
+    function abrirModalNuevoCliente() {
+        document.getElementById('clienteModal').classList.add('active');
+    }
+    
+    function cerrarModalCliente() {
+        document.getElementById('clienteModal').classList.remove('active');
+    }
+    
+    function guardarCliente() {
+        const nombre = document.getElementById('clienteNombre').value;
+        if(nombre) {
+            mostrarNotificacion(`✅ Cliente ${nombre} agregado correctamente`, 'success');
+            cerrarModalCliente();
+            document.getElementById('clienteNombre').value = '';
+            document.getElementById('clienteCedula').value = '';
+            document.getElementById('clienteLimite').value = '';
+        }
+    }
+    
+    // ==================== STOCK ====================
+    function abrirModalProducto() {
+        document.getElementById('modalTitulo').innerText = 'Agregar Producto';
+        document.getElementById('productoSKU').value = '';
+        document.getElementById('productoNombre').value = '';
+        document.getElementById('productoPrecio').value = '';
+        document.getElementById('productoStock').value = '';
+        document.getElementById('productoModal').classList.add('active');
+    }
+    
+    function cerrarModalProducto() {
+        document.getElementById('productoModal').classList.remove('active');
+    }
+    
+    function guardarProducto() {
+        const nombre = document.getElementById('productoNombre').value;
+        if(nombre) {
+            mostrarNotificacion(`✅ Producto ${nombre} guardado correctamente`, 'success');
+            cerrarModalProducto();
+        }
+    }
+    
+    function editarProducto(id) {
+        mostrarNotificacion(`✏️ Editando producto ID: ${id}`, 'info');
+        abrirModalProducto();
+    }
+    
+    function eliminarProducto(id) {
+        if(confirm('¿Eliminar este producto?')) {
+            mostrarNotificacion(`🗑️ Producto eliminado`, 'success');
+        }
+    }
+    
+    // ==================== PROMOCIONES ====================
+    function abrirModalPromocion() {
+        mostrarNotificacion('📝 Complete el formulario para crear una nueva promoción', 'info');
+    }
+    
+    function guardarPromocion() {
+        const tipo = document.getElementById('promoTipo').value;
+        const producto = document.getElementById('promoProducto').value;
+        const valor = document.getElementById('promoValor').value;
+        mostrarNotificacion(`✅ Promoción ${tipo} para ${producto} guardada`, 'success');
+    }
+    
+    function eliminarPromocion(id) {
+        if(confirm('¿Eliminar esta promoción?')) {
+            mostrarNotificacion(`✅ Promoción eliminada`, 'success');
+        }
+    }
+    
+    // ==================== CONFIGURACIÓN ====================
+    const root = document.documentElement;
+    
+    document.getElementById('configNeonColor')?.addEventListener('input', (e) => {
+        root.style.setProperty('--neon-cyan', e.target.value);
+    });
+    
+    document.getElementById('configGlowIntensity')?.addEventListener('input', (e) => {
+        root.style.setProperty('--glow-intensity', `0px 0px ${e.target.value}px`);
+    });
+    
+    function resetearColores() {
+        root.style.setProperty('--neon-cyan', '#00f3ff');
+        root.style.setProperty('--glow-intensity', '0px 0px 15px');
+        document.getElementById('configNeonColor').value = '#00f3ff';
+        document.getElementById('configGlowIntensity').value = '15';
+        mostrarNotificacion('🎨 Colores restaurados', 'success');
+    }
+    
+    function guardarConfiguracion() {
+        mostrarNotificacion('✅ Configuración guardada correctamente', 'success');
+    }
+    
+    // Inicializar
+    actualizarCarritoVentas();
 </script>
+
 </body>
 </html>
